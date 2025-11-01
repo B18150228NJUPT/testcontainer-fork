@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.testcontainers.DockerClientFactory;
 import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.grafana.LgtmStackContainer;
 import org.testcontainers.images.builder.Transferable;
 import org.testcontainers.shaded.com.google.common.collect.Streams;
 
@@ -16,6 +17,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.CountDownLatch;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -29,6 +31,12 @@ public class TestcontainersCloudFirstTest {
     public static final String TESTCONTAINERS_DESKTOP_APP_NAME = "Testcontainers Desktop";
 
     public static final String TESTCONTAINERS_CLOUD_VERSION_NAME = "testcontainerscloud";
+
+    @Test
+    public void LgtmStackContainer() throws SQLException, InterruptedException {
+         new LgtmStackContainer("grafana/otel-lgtm:0.6.0").start();
+         new CountDownLatch(1).await();
+    }
 
     @Test
     public void createPostgreSQLContainer() throws SQLException {
